@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/style.css">
+    <title>Fit Vibe
+    </title>
+</head> 
+
+<body>
+    <!-- Header Section -->
+
+    <header>
+        <a href="#" class="logo">Fit <span>Vibe</span></a>
+
+        <div class="bx bx-menu" id="menu-icon"></div>
+
+        <ul class="navbar">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="calorie.html">Calorie Cal</a></li>
+            <li><a href="#review">Review</a></li>
+            <li><a href="workouts.html">Workouts</a></li>
+            <li><a href="yoga.html">Yoga</a></li> 
+            <li><a href="gallery.html">Gallery</a></li>
+              
+        </ul>
+        
+        <div class="top-btn">
+            <a href="contact.html" class="nav-btn">LOGIN</a>
+            <button onclick="logout()" class="nav-btn" id="login-btn">Logout</button>
+        </div>
+        
+    </header>
+
+    <!-- Home Section -->
+
+    <section id="home" class="home">
+        <div class="home-content" data-aos="zoom-in">
+            <h3>Build Your</h3>
+            <h1>Dream Physique</h1>
+            <h3><span class="multiple-text"></span></h3>
+            <p>Lorem ipsum dolor sit, bus earum, aliquam ipsa repellat iusto esse laudantium animi vitae consectetur
+                obcaecati.</p>
+
+            <a href="contact.html" class="btn">LOGIN</a>
+        </div>
+
+        <div class="home-img" data-aos="zoom-in">
+            <img src="assests/heroImage.png" alt="HeroImage">
+        </div>
+    </section>
+    
+
+    <!-- services Section Code -->
+
+    <section class="services" id="services">
+
+        <h2 class="heading" data-aos="zoom-in-down">Our <span>Services</span></h2>
+
+        <div class="services-content" data-aos="zoom-in-up">
+            <div class="row">
+                <img src="assests/image1.jpg" alt="">
+
+                <h4>Physical Fitness</h4>
+            </div>
+
+            <div class="row">
+                <img src="assests/image2.jpg" alt="">
+
+                <h4>Weight Gain</h4>
+            </div>
+
+            <div class="row">
+                <img src="assests/image3.jpg" alt="">
+
+                <h4>Strength Training</h4>
+            </div>
+
+            <div class="row">
+                <img src="assests/image4.jpg" alt="">
+
+                <h4>Fat Lose</h4>
+            </div>
+
+            <div class="row">
+                <img src="assests/image5.jpg" alt="">
+
+                <h4>Weightlifting</h4>
+            </div>
+
+            <div class="row">
+                <img src="assests/image5.jpg" alt="">
+
+                <h4>Running</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-img" data-aos="zoom-in-down">
+            <img src="assests/about.jpg" alt="">
+        </div>
+
+        <div class="about-content" data-aos="zoom-in-up">
+            <h2 class="heading">Why Choose Us?</h2>
+            <p>Our diverse membership base creates a friendly and supportive atmosphere, where you can make friends and
+                stay motivated.</p>
+            <p>Unlock your potential with our expert Personal Trainers.</p>
+            <p>Elevate your fitness with practice sessions.</p>
+            <p>We provide Supportive management, for your fitness success.</p>
+            <a href="#" class="btn">Book A Free Class</a>
+        </div>
+    </section>
+
+<section class="upload-section">
+    <div class="card mt-4">
+        <div class="card-body">
+            <h2>Post Your Workout Pictures</h2><br>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="input-box">
+                    <label for="workoutImage"></label>
+                    <input type="file" id="workoutImage" name="workoutImage" accept="image/*" required />
+                </div>
+                <div class="button-box">
+                    <button type="submit" class="btn btn-primary w-100">post</button>
+                </div>
+            </form>
+            <div id="uploadMessage" class="text-center mt-3 text-success"></div>
+        </div>
+    </div>
+</section>
+<section class="bmi-calculator">
+    <div class="bmi-container">
+        <h2 class="heading">BMI Calculator</h2>
+        <form id="bmi-form">
+            <div class="form-group">
+                <label for="weight">Weight (kg):</label>
+                <input type="number" id="weight" name="weight" required placeholder="Enter your weight in kg">
+            </div>
+            <div class="form-group">
+                <label for="height">Height (cm):</label>
+                <input type="number" id="height" name="height" required placeholder="Enter your height in cm">
+            </div>
+            <button type="submit" class="btn">Calculate BMI</button>
+        </form>
+        <div id="bmi-result" class="result"></div>
+    </div>
+</section>
+<script>
+document.getElementById("bmi-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const weight = parseFloat(document.getElementById("weight").value);
+    const heightCm = parseFloat(document.getElementById("height").value);
+    if (!weight || !heightCm) {
+        document.getElementById("bmi-result").innerText = "Please enter valid weight and height.";
+        return;
+    }
+    const heightM = heightCm / 100;
+    const bmi = weight / (heightM * heightM);
+    let category = "";
+    if (bmi < 18.5) category = "Underweight";
+    else if (bmi < 25) category = "Normal weight";
+    else if (bmi < 30) category = "Overweight";
+    else category = "Obese";
+    document.getElementById("bmi-result").innerHTML = `Your BMI is <strong>${bmi.toFixed(2)}</strong> (${category})`;
+});
+</script>
+<style>
+#bmi-result {
+  color: white;
+  font-size: 1.2em;
+  margin-top: 10px;
+  display: block;
+}
+</style>
+<!-- Place this script at the end of your body or after the form -->
+<script>
+document.getElementById("bmi-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Form submitted!");
+});
+</script>
+    <!-- Review Section -->
+
+    <section id="review" class="review">
+        <div class="review-box">
+            <h2 class="heading" data-aos="zoom-in-down">Client Reviews</h2>
+
+            <div class="wrapper" data-aos="zoom-in-up">
+                <div class="review-item">
+                    <img src="assets/1.jpg" alt="">
+                    <h2>John</h2>
+                    <div class="rating">
+                        <i class='bx bxs-star' id="star"></i>
+                        <i class='bx bxs-star' id="star"></i>
+                        <i class='bx bxs-star' id="star"></i>
+                        <i class='bx bxs-star' id="star"></i>
+                        <i class='bx bxs-star' id="star"></i>
+                    </div>
+                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eius reiciendis consequatur officia
+                        recusandae porro at?</p>
+                </div>
+
+                <div class="review-item">
+                    <img src="assets/2.jpg" alt="">
+                    <h2>Steve</h2>
+                    <div class="rating">
+                        <i class='bx bxs-star' id="star"></i>
+                        <i class='bx bxs-star' id="star"></i>
+                        <i class='bx bxs-star' id="star"></i>
+                        <i class='bx bxs-star' id="star"></i>
+                    </div>
+                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eius reiciendis consequatur officia
+                        recusandae porro at?</p>
+                </div>
+
+                <div class="review-item">
+                    <img src="assets/3.jpg" alt="">
+                    <h2>David</h2>
+                    <div class="rating">
+                        <i class='bx bxs-star' id="star"></i>
+                        <i class='bx bxs-star' id="star"></i>
+                        <i class='bx bxs-star' id="star"></i>
+                        <i class='bx bxs-star' id="star"></i>
+                        <i class='bx bxs-star' id="star"></i>
+                    </div>
+                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eius reiciendis consequatur officia
+                        recusandae porro at?</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+
+    <footer class="footer">
+        <div class="social">
+            <a href="#"><i class='bx bxl-instagram-alt'></i></a>
+            <a href="#"><i class='bx bxl-facebook-square'></i></a>
+            <a href="#"><i class='bx bxl-linkedin-square'></i></a>
+        </div>
+
+        <p class="copyright">
+            &copy; Fit Vibe 2025 - All Rights Reserved
+        </p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            offset: 300,
+            duration: 1400,
+        });
+        function logout() {
+        console.log('Logout button clicked');
+        window.location.href = "main.html"; 
+    }
+    </script>
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="js/scripts.js"></script>
+<script>
+document.getElementById("uploadForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const formData = new FormData();
+  const fileInput = document.getElementById("workoutImage");
+  formData.append("workoutImage", fileInput.files[0]);
+
+  try {
+    const response = await fetch("http://localhost:5000/upload", {
+      method: "POST",
+      body: formData,
+    });
+    const result = await response.json();
+    if (response.ok) {
+      // Show success message and image
+      document.getElementById("uploadMessage").innerHTML = `
+        ${result.message}<br>
+        <img src="http://localhost:5000${result.url}" alt="Workout" style="max-width:200px;margin-top:10px;">
+      `;
+    } else {
+      document.getElementById("uploadMessage").innerText = result.message || "Upload fails.";
+    }
+  } catch (error) {
+    document.getElementById("uploadMessage").innerText = "Upload fails.";
+  }
+});
+</script>
+</html>

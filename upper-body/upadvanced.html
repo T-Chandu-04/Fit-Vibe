@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="../css/menustyle.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css" />
+    <title>Upper Body Advanced | Fit Vibe</title>
+    <style>
+        body
+        {
+            background-color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+         <a class="logo">Fit <span style="color: #45FFCA;">Vibe</span></a>
+        <div class="bx bx-menu" id="menu-icon"></div>
+
+        <ul class="navbar">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../Services.html">Services</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="../calorie.html">Calorie Cal</a></li>
+            <li><a href="#review">Review</a></li>
+            <li><a href="../workouts.html">Workouts</a></li>
+            <li><a href="../yoga.html">Yoga</a></li> 
+        </ul>
+        
+        <div class="top-btn">
+            <a href="#contact" class="nav-btn">Join Us</a>
+            <button onclick="logout()" class="nav-btn" id="login-btn">Logout</button>
+        </div>
+    </header>
+
+    <!-- Abs Exercises Section -->
+    <section id="abs-exercises">
+        <div class="background-container">
+            <div class="container top" id="demo1">
+                <div class="header">
+                    <h1 style="font-size: 50px;">Upper Body EXERCISES</h1>
+                    <p style="font-size: 25px;">5 Workouts | 16 Reps Each</p>
+                    <p style="font-size: 12px;">Advanced Level</p>
+                </div>
+
+                <div class="t2">
+                    <div class="t3">
+                        <a href="jumping.html"><button><b>JUMPING JACKS</b></button></a>
+                    </div><br><br>
+                    <div class="t3">
+                        <a href="chairdip.html"><button><b>Chair Dip</b></button></a>
+                    </div><br><br>
+                    <div class="t3">
+                        <a href="pushups.html"><button><b>Pushups</b></button></a>
+                    </div><br><br>
+                    <div class="t3">
+                        <a href="squats.html"><button><b>SQUATS</b></button></a>
+                    </div><br><br>
+                    <div class="t3">
+                        <a href="wallsit.html"><button><b>Wall Sit</b></button></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+<br><br><br><br><br>
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="social">
+            <a href="#"><i class='bx bxl-instagram-alt'></i></a>
+            <a href="#"><i class='bx bxl-facebook-square'></i></a>
+            <a href="#"><i class='bx bxl-linkedin-square'></i></a>
+        </div>
+
+        <p class="copyright">
+            &copy; Fit Vibe 2024 - All Rights Reserved
+        </p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            offset: 300,
+            duration: 1400,
+        });
+
+        function logout() {
+            window.location.href = "../index2.html";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Fit-Vibe</title>
+    <link rel="stylesheet" href="/css/style.css"> 
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="logo">Fit-Vibe <span>Fitness</span></div>
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="#">Services</a>
+            <a href="#">About</a>
+            <a href="#">Reviews</a>
+            <a href="#">Contact</a>
+        </nav>
+        <div id="menu-icon">&#9776;</div>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="contact-header">
+            <h2>Get In Touch</h2>
+            <p>We'd love to hear from you! Reach out for any inquiries or suggestions.</p>
+        </div>
+        
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Fit-Vibe Avenue, Fitness City</li>
+                    <li><i class="fas fa-phone-alt"></i> +91 8654712378</li>
+                    <li><i class="fas fa-envelope"></i> contact@fitvibe.com</li>
+                    <li><i class="fab fa-instagram"></i> @fitvibe_official</li>
+                </ul>
+            </div>
+            
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                <form id="contactForm" action="#" method="POST">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" required placeholder="Write your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="social">
+            <a href="#" target="_blank">FB</a>
+            <a href="#" target="_blank">IG</a>
+            <a href="#" target="_blank">TW</a>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Fit-Vibe. All rights reserved.</p>
+        </div>
+    </footer>
+<script>
+    document.getElementById('contactForm').addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+
+        if (!name || !email || !message) {
+            alert('All fields are required!');
+            return;
+        }
+
+        try {
+            const response = await fetch('http://localhost:5000/send-message', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ name, email, message })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                alert(data.success);
+                document.getElementById('contactForm').reset();
+            } else {
+                alert(data.error);
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again later.');
+        }
+    });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<html>
+  <head>
+    <title>Squats</title>
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="./demo.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./navstyles.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Allerta+Stencil"
+    />
+  </head>
+  <style>
+    /* Full-width Header */
+    header {
+      background-color: black;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Logo Styling */
+    .logo {
+      font-size: 36px;
+      color: white;
+      font-family: 'Allerta Stencil', Sans-serif;
+    }
+
+    .logo span {
+      color: #45FFCA;
+    }
+
+    /* Navbar List Styling */
+    .navbar {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .navbar li {
+      margin-right: 20px;
+    }
+
+    .navbar li a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    /* Navbar Hover Effect */
+    .navbar li a:hover {
+      color: #45FFCA;
+    }
+
+    /* Buttons Alignment */
+    .top-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .nav-btn {
+      background-color: #333;
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      margin-left: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+
+    .nav-btn:hover {
+      background-color: #45FFCA;
+    }
+
+    /* Content styling */
+    .gif-container {
+      position: relative;
+      width: 100%;
+      height: 720px;
+      padding-top: 80px; /* Space for fixed header */
+    }
+
+    .gif-style {
+      width: 100%;
+      height: 100%;
+    }
+
+    .content-style {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      color: black;
+      z-index: 10;
+      padding: 20px;
+    }
+
+    .exer-head h1 {
+      font-size: 40px;
+      margin-top: 0px;
+      font-family: Allerta Stencil, Sans-serif;
+    }
+
+    .t3 {
+      font-size: 24px;
+      margin-top: 20px;
+    }
+
+    #id1-btn {
+      font-size: 20px;
+      padding: 10px 20px;
+      background-color: #45FFCA;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    #id1-btn:hover {
+      background-color: #45FFCA;
+    }
+  </style>
+
+  <script>
+    function f() {
+      window.open("squats1.html", "_self");
+    }
+
+    function fun2() {
+      window.open("https://youtu.be/YaXPRqUwItQ", "_self");
+    }
+  </script>
+
+  <body>
+    <div style="background-color: white;">
+      <!-- Header and Navigation -->
+      <header>
+        <a href="#" class="logo">Fit <span>Vibe</span></a>
+        <ul class="navbar">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="calorie.html">Calorie Cal</a></li>
+          <li><a href="#review">Review</a></li>
+          <li><a href="workouts.html">Workouts</a></li>
+          <li><a href="yoga.html">Yoga</a></li>
+        </ul>
+        <div class="top-btn">
+          <a href="#contact" class="nav-btn">Join Us</a>
+          <button onclick="logout()" class="nav-btn" id="login-btn">Logout</button>
+        </div>
+      </header>
+
+      <!-- GIF Container -->
+      <div class="gif-container">
+        <img
+          style="height: 720px; width: 100%;"
+          class="img-responsive body-style"
+          src="../assests/squat1-1.gif"
+        />
+
+        <!-- Content and Text Over the GIF -->
+        <div class="content-style">
+          <div class="exer-head">
+            <h1>Squats</h1>
+          </div>
+          <br />
+          <img
+            style="width: 60px; height: 60px;"
+            src="../assests/72-512.png"
+            onclick="fun2()"
+          />
+          <br />
+          <br />
+          <div class="t3">
+            <span style="font-size: 32px;"><u>STEPS: </u></span>
+            <p>
+                <br />
+                <b>1.</b> Stand with your feet apart, directly under your hips,
+                and place your hands on your hips.
+              </p>
+              <p>
+                <b>2.</b> Standing up tall, put your shoulders back, lift your
+                chest, and pull in your abdominal muscles.
+              </p>
+              <p>
+                <b>3.</b> Bend your knees while keeping your upper body as
+                straight as possible, as if you were lowering yourself onto a seat
+                behind you. Lower yourself as far as you can without leaning your
+                upper body more than a few inches forward and Repeat.
+              </p>
+              <br />
+            <input type="button" onclick="f()" id="id1-btn" value="Start" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

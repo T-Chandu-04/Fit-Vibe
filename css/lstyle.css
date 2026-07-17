@@ -1,0 +1,169 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+    border: none;
+    outline: none;
+    scroll-behavior: smooth;
+    font-family: -apple-system, sans-serif;
+  }
+
+  :root {
+    --bg-color: #000000;
+    --second-bg-color: #111111;
+    --text-color: #fff;
+    --main-color: #45FFCA;
+  }
+
+  html {
+    font-size: 62.5%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 9%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    transition: all 0.5s ease;
+  }
+
+  .logo {
+    font-size: 3rem;
+    color: var(--text-color);
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+  }
+
+  .logo:hover {
+    transform: scale(1.1);
+  }
+
+  span {
+    color: var(--main-color);
+  }
+
+  .navbar {
+    display: flex;
+  }
+
+  .navbar a {
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--text-color);
+    margin-left: 4rem;
+    transition: all 0.5s ease;
+    border-bottom: 3px solid transparent;
+  }
+
+  .navbar a:hover,
+  .navbar a.active {
+    color: var(--main-color);
+    border-bottom: 3px solid var(--main-color);
+  }
+
+  /* Form Styles */
+  .card {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(20px);
+    border-radius: 15px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .card-body {
+    text-align: center;
+  }
+
+  h2 {
+    color: var(--text-color);
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+
+  .input-box {
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  .input-box label {
+    color: var(--text-color);
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+
+  .input-box input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 16px;
+    outline: none;
+  }
+
+  .input-box input:focus {
+    border: 2px solid #1bf28e;
+  }
+
+  .button-box {
+    margin-top: 20px;
+  }
+
+  .button-box button {
+    background-color: #1bf28e;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 20px;
+    width: 100%;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .button-box button:hover {
+    background-color: #1bf28e;
+  }
+
+  /* Link styling */
+  a {
+    color: var(--main-color);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* Response Message */
+  #responseMessage {
+    color: #1bf28e;
+    margin-top: 20px;
+    font-size: 1.4rem;
+  }

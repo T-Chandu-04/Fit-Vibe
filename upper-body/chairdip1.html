@@ -1,0 +1,288 @@
+<html>
+  <head>
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="./demo.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./navstyles.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Allerta+Stencil"
+    />
+    <style type="text/css">
+      @font-face {
+        font-family: sevenSegment;
+        src: url(Seven.ttf);
+      }
+
+      /* Body styling */
+      body {
+        background-color: black;
+        color: white;
+        font-family: 'Arial', sans-serif;
+        margin-top: 0;
+        padding-top: 70px; /* Account for the fixed header */
+      }
+
+      /* Header Styling */
+      header {
+        background-color: black;
+        padding: 10px 30px; /* Adjust padding */
+        text-align: center;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 3.5em;
+        color: white;
+        text-decoration: none;
+        font-family: 'Allerta Stencil', sans-serif;
+      }
+
+      .logo span {
+        color: #45FFCA;
+      }
+
+      /* Navbar Styling */
+      .navbar {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+      }
+
+      .navbar li {
+        margin-right: 15px;
+      }
+
+      .navbar li a {
+        color: white;
+        font-size: 18px;
+        text-decoration: none;
+        padding: 10px 15px;
+        display: block;
+      }
+
+      .navbar li a:hover {
+        color: #45FFCA;
+      }
+
+      .top-btn {
+        display: flex;
+        gap: 10px;
+      }
+
+      /* Consistent button styling */
+      .nav-btn {
+        background-color: #333;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+        width: 150px; /* Set both buttons to have the same width */
+        text-align: center; /* Center text within the buttons */
+        border-radius: 5px;
+      }
+
+      .nav-btn:hover {
+        background-color:#45FFCA;
+      }
+
+      /* Styling for the Jumping Jacks section */
+      #runInPlace {
+        text-align: center;
+        margin-top: 120px;
+      }
+
+      #runInPlace h2 {
+        font-size: 50px;
+        font-family: 'Allerta Stencil', sans-serif;
+        color: white;
+        text-transform: uppercase;
+      }
+
+      #imgId {
+        width: 50%; /* Resize image to 50% width */
+        height: auto;
+        margin-top: 20px;
+        border: 5px solid white;
+        border-radius: 10px;
+      }
+
+      /* Countdown styling */
+      .container {
+        position: relative;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      #count {
+        font-family: sevenSegment;
+        font-size: 9em;
+        color: white;
+        margin: 0;
+      }
+
+      /* Button styling */
+      button {
+        margin-top: 20px;
+        height: 60px;
+        width: 180px;
+        border-radius: 10px;
+        font-size: 2em;
+        background-color: #45FFCA;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background-color:#45FFCA;
+      }
+
+      /* Exit button styling */
+      #exitBtn {
+        display: none;
+        margin-top: 20px;
+        height: 60px;
+        width: 180px;
+        border-radius: 10px;
+        font-size: 2em;
+        background-color: red;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+
+      #exitBtn:hover {
+        background-color: darkred;
+      }
+
+      /* Timer control buttons */
+      .timer-btn {
+        background-color: #333;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+        width: 150px; /* Same width as the other buttons */
+        text-align: center; /* Center text within the buttons */
+        border-radius: 5px;
+        margin: 5px;
+      }
+
+      .timer-btn:hover {
+        background-color:#45FFCA;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <a href="#" class="logo">Fit <span>Vibe</span></a>
+      <ul class="navbar">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../Services.html">Services</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="../calorie.html">Calorie Cal</a></li>
+        <li><a href="#review">Review</a></li>
+        <li><a href="../workouts.html">Workouts</a></li>
+        <li><a href="../yoga.html">Yoga</a></li>
+      </ul>
+      <div class="top-btn">
+        <button onclick="logout()" class="nav-btn" id="login-btn">Logout</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <center id="runInPlace">
+      <h2>Chair Dip</h2>
+      <img src="../assests/Chairdip.gif" id="imgId" />
+      <br /><br />
+      <div class="container" id="countId">
+        <h1 id="count">30</h1>
+      </div>
+      
+      <!-- Timer Control Buttons -->
+      <div>
+        <button class="timer-btn" id="startBtn" onclick="startTimer()">Start</button>
+        <button class="timer-btn" id="pauseBtn" onclick="pauseTimer()" disabled>Pause</button>
+        <button class="timer-btn" id="stopBtn" onclick="stopTimer()" disabled>Stop</button>
+      </div>
+
+      <!-- Exit button, initially hidden -->
+      <button id="exitBtn" onclick="goBack()">Exit</button>
+    </center>
+
+    <script type="text/javascript">
+      var c = 30;
+      var timer;
+      var isRunning = false;
+
+      // Countdown function
+      function updateCountdown() {
+        c--;
+        if (c >= 0) {
+          id = document.getElementById("count");
+          id.innerHTML = c;
+        }
+        if (c == 0) {
+          id.innerHTML = "DONE";
+          document.getElementById("exitBtn").style.display = "inline-block"; // Show exit button
+        }
+      }
+
+      // Start timer
+      function startTimer() {
+        if (!isRunning) {
+          timer = setInterval(updateCountdown, 1000);
+          isRunning = true;
+          document.getElementById("startBtn").disabled = true;
+          document.getElementById("pauseBtn").disabled = false;
+          document.getElementById("stopBtn").disabled = false;
+        }
+      }
+
+      // Pause timer
+      function pauseTimer() {
+        clearInterval(timer);
+        isRunning = false;
+        document.getElementById("startBtn").disabled = false;
+        document.getElementById("pauseBtn").disabled = true;
+        document.getElementById("stopBtn").disabled = false;
+      }
+
+      // Stop timer
+      function stopTimer() {
+        clearInterval(timer);
+        isRunning = false;
+        c = 30; // Reset countdown
+        document.getElementById("count").innerHTML = c;
+        document.getElementById("startBtn").disabled = false;
+        document.getElementById("pauseBtn").disabled = true;
+        document.getElementById("stopBtn").disabled = true;
+        document.getElementById("exitBtn").style.display = "none"; // Hide exit button
+      }
+
+      // Exit function
+      function goBack() {
+        window.history.back(); // Go back to the previous page
+      }
+    </script>
+  </body>
+</html>

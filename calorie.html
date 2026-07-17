@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="css/cstyle.css">
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Fit <span style="color:#45FFCA;">Vibe</span></a>
+        <ul class="navbar">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Services.html">Services</a></li>
+            <li><a href="index.html">About Us</a></li>
+            <li><a href="calorie.html">Calorie Cal</a></li>
+            <li><a href="index.html">Review</a></li>
+            <li><a href="workouts.html">Workouts</a></li>
+            <li><a href="yoga.html">Yoga</a></li> 
+        </ul>
+        
+        <div class="top-btn">
+            <button onclick="logout()" class="nav-btn" id="login-btn">Logout</button>
+        </div>
+        
+    </header>
+    <div class="calculator">
+        <h1>Calorie Calculator</h1>
+        
+        <div class="form-group">
+            <label for="foodItem">Food Item:</label>
+            <input type="text" id="foodItem" placeholder="Enter food name (e.g., apple)">
+        </div>
+
+        <div class="form-group">
+            <label for="quantity">Quantity (grams):</label>
+            <input type="number" id="quantity" placeholder="Enter quantity in grams">
+        </div>
+<br><br><br>
+        <button onclick="calculateCalories()">Calculate Calories</button>
+
+        <div id="result" class="result"></div>
+    </div>
+
+   <script>
+    //calorie calculator    
+const foodCalories = {
+"apple": 52,
+"banana": 89,
+"orange": 47,
+"rice": 130,
+"chicken": 165,
+"broccoli": 34,
+"egg": 68,
+"almond": 579,
+"milk": 42,
+"bread": 265,
+"carrot": 41,
+"spinach": 23,
+"potato": 77,
+"strawberry": 32,
+"mango": 60,
+"grapes": 69,
+"blueberry": 57,
+"watermelon": 30,
+"peach": 39,
+"kiwi": 61,
+"pineapple": 50,
+"tomato": 18,
+"cucumber": 16,
+"lettuce": 15,
+"bell pepper": 20,
+"zucchini": 17,
+"avocado": 160,
+"cheese": 402,
+"yogurt": 59,
+"butter": 717,
+"pasta": 131,
+"salmon": 208,
+"beef": 250,
+"pork": 242,
+"tofu": 76,
+"carrot": 41,
+"cauliflower": 25,
+"asparagus": 20,
+"peanut": 567,
+"cashew": 553,
+"walnut": 654,
+"hazelnut": 628,
+"chia seeds": 486,
+"flaxseeds": 534,
+"sunflower seeds": 584,
+"pumpkin seeds": 446,
+"sweet potato": 86,
+"eggplant": 25,
+"cherry": 50,
+"pear": 57,
+"plum": 46,
+"apricot": 48,
+"grapefruit": 42,
+"lemon": 29,
+"cantaloupe": 34,
+"fig": 74
+};
+
+
+function calculateCalories() {
+    // Get the user input values
+    const food = document.getElementById('foodItem').value.trim().toLowerCase();
+    const quantity = parseFloat(document.getElementById('quantity').value);
+
+    // Check if the food is in the list
+    if (!foodCalories[food]) {
+        document.getElementById('result').textContent = "Sorry, we don't have the calorie information for this food item.";
+        return;
+    }
+
+    // Validate quantity input
+    if (isNaN(quantity) || quantity <= 0) {
+        document.getElementById('result').textContent = "Please enter a valid quantity.";
+        return;
+    }
+
+    // Calculate total calories
+    const caloriesPer100g = foodCalories[food];
+    const totalCalories = (caloriesPer100g * quantity) / 100;
+
+    // Display the result
+    document.getElementById('result').textContent = `Total calories in ${quantity} grams of ${food}: ${totalCalories.toFixed(2)} kcal.`;
+}
+function logout() {
+      window.location.href = "index2.html";
+    }
+   </script>
+
+</body>
+</html>

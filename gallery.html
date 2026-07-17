@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitVibe - Login</title>
+  <link rel="stylesheet" href="css/lstyle.css">
+  <style>
+    
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="logo">Fit <span>Vibe</span></a>
+    <div class="bx bx-menu" id="menu-icon"></div>
+    <ul class="navbar">
+      <li><a href="main.html">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#review">Review</a></li>
+    </ul>
+  </header>
+
+  <div class="card">
+    <div class="card-body">
+
+            <div id="responseMessage" class="text-center mt-3 text-danger"></div>
+    </div>
+  </div>
+<div class="card mt-4">
+    <div class="card-body">
+      <h2>Post Your Workout Picture</h2>
+      <form id="uploadForm" enctype="multipart/form-data">
+        <div class="input-box">
+          <label for="workoutImage">Select Image</label>
+          <input type="file" id="workoutImage" name="workoutImage" accept="image/*" required />
+        </div>
+        <div class="button-box">
+          <button type="submit" class="btn btn-primary w-100">Upload</button>
+        </div>
+      </form>
+      <div id="uploadMessage" class="text-center mt-3 text-success"></div>
+    </div>
+  </div>
+  <script src="dbConnect.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+  <script>
+    // Image upload handler
+    document.getElementById("uploadForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const formData = new FormData();
+      const fileInput = document.getElementById("workoutImage");
+      formData.append("workoutImage", fileInput.files[0]);
+
+try {
+  const response = await fetch("http://localhost:5000/upload", {
+    method: "POST",
+    body: formData,
+  });
+  const result = await response.json();
+  if (response.ok) {
+    document.getElementById("uploadMessage").innerText = result.message;
+  } else {
+    document.getElementById("uploadMessage").innerText = result.message || "not upload.";
+  }
+} catch (error) {
+  document.getElementById("uploadMessage").innerText = "not Upload : " + error.message;
+}
+// ...existing code...
+     });
+  </script>
+</body>
+</html>
